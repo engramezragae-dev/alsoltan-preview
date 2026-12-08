@@ -38,12 +38,19 @@ Both are free of charge at the time of writing. Render's free instance sleeps af
 5. **Verify before sharing.** Open the URL, check the homepage in Arabic, switch to English, open a
    listing, log in to `/admin`, and only then send the link.
 
-## Known gap
+## Status
 
-The PostgreSQL branch in `src/lib/db.ts` + `SCHEMA_POSTGRES` has **not been run against a real
-Postgres yet** — everything so far ran on SQLite. The first deployment must be tested against the
-live database (create a property, publish it, submit a lead) before the link goes to the client.
-Local SQLite stays the reference implementation.
+- **Postgres is validated.** The app was pointed at the live Neon database and the full e2e suite
+  passed 27/27 there (schema creation on first boot, seeding, admin setup, property
+  create/publish/unpublish, image upload, lead + appointment, every admin module). SQLite remains the
+  local reference implementation.
+- **Neon project**: `alsoltan`, org `AL SOLTAN`, region AWS Europe Central 1 (Frankfurt). Its
+  connection string lives only in a git-ignored `.env.local` and in the Render environment.
+- **Repo**: blocked on access to the client's GitHub account (Google-SSO only). A fine-grained token
+  with Contents: read/write is enough to push; Administration: read/write if the agent also creates
+  the repository.
+- `sslmode=require` from Neon logs a pg deprecation warning. Harmless; pin to
+  `sslmode=verify-full` before handover.
 
 ## Not needed for the preview
 
