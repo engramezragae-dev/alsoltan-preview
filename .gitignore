@@ -6,3 +6,6 @@ public/uploads/
 .env.local
 *.log
 next-env.d.ts
+
+# Local Netlify folder
+.netlify
