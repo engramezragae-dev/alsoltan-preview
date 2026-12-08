@@ -30,7 +30,6 @@
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "netlify-cli": "^27.23.1",
     "puppeteer-core": "^23.11.1",
     "typescript": "^5.9.3"
   },
