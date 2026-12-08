@@ -232,10 +232,16 @@ try {
 
   await step("public: favourite a listing, then see it on /favorites", async () => {
     const title = await page.evaluate(() => document.querySelector("h1")?.innerText ?? "");
-    await page.click(".fav-btn");
+    // The button flips optimistically, so wait for the server action's POST to
+    // finish before reading the favourites page.
+    await Promise.all([
+      page.waitForResponse((r) => r.request().method() === "POST", { timeout: 25000 }).catch(() => null),
+      page.click(".fav-btn"),
+    ]);
     await page.waitForFunction(() => document.querySelector(".fav-btn")?.getAttribute("aria-pressed") === "true", {
       timeout: 20000,
     });
+    await page.waitForNetworkIdle({ idleTime: 400, timeout: 15000 }).catch(() => null);
     await page.goto(`${BASE}/favorites`, { waitUntil: "networkidle2" });
     const has = await page.evaluate((t) => document.body.innerText.includes(t), title);
     if (!has) throw new Error("listing not on favourites page");
